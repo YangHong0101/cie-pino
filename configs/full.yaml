@@ -1,0 +1,30 @@
+# Grid, network, and optimiser settings of Section 4.1.
+data:
+  root: data/full
+  seed: 0
+  ns: 4096
+  nt: 128
+  element: 0.5
+  cases: {train: 2000, val: 240, cal: 280, test_id: 240, test_ood: 180}
+model:
+  width: 40
+  layers: 5
+  modes_s: 12
+  modes_t: 8
+  enrichment: true
+  conditioning: true
+  use_xi0: true
+loss:
+  physics: true
+  contact: fischer_burmeister
+  balance: true
+  balance_every: 100
+  balance_rate: 0.9
+train:
+  epochs: 1000
+  batch_size: 8
+  lr: 1.0e-3
+  lr_min: 1.0e-5
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  seed: 0

@@ -1,0 +1,30 @@
+# Reduced configuration for a quick run on a CPU.
+data:
+  root: data/small
+  seed: 0
+  ns: 2048
+  nt: 32
+  element: 0.5
+  cases: {train: 32, val: 4, cal: 12, test_id: 8, test_ood: 4}
+model:
+  width: 16
+  layers: 3
+  modes_s: 12
+  modes_t: 8
+  enrichment: true
+  conditioning: true
+  use_xi0: true
+loss:
+  physics: true
+  contact: fischer_burmeister
+  balance: true
+  balance_every: 25
+  balance_rate: 0.9
+train:
+  epochs: 100
+  batch_size: 4
+  lr: 1.0e-3
+  lr_min: 1.0e-5
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  seed: 0
